@@ -1,0 +1,144 @@
+@SATELLITE:~/Desktop/full_stack_open/fs-containers/todo-app/todo-backend$ docker exec -it todo-backend-mongo-1 bash
+root@a6189b9b448f:/# ls
+bin  boot  data	 dev  docker-entrypoint-initdb.d  etc  home  js-yaml.js	 lib  lib64  media  mnt	 opt  proc  root  run  sbin  srv  sys  tmp  usr	 var
+root@a6189b9b448f:/# mongosh
+Current Mongosh Log ID:	6b29a3479e1d95eece936586
+Connecting to:		mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.2
+Using MongoDB:		undefined
+Using Mongosh:		2.14.2
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+
+To help improve our products, pseudo-anonymous usage data is collected from interactive and agentic sessions only, and sent to MongoDB periodically (https://www.mongodb.com/legal/privacy-policy).
+You can opt-out by running the disableTelemetry() command.
+
+test> exit
+root@a6189b9b448f:/# mongosh -u root -p example
+Current Mongosh Log ID:	6b29a4043fae0fb15b24448d
+Connecting to:		mongodb://<credentials>@127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.2
+Using MongoDB:		9.0.8
+Using Mongosh:		2.14.2
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-21T22:03:37.735+00:00: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
+   2026-12-21T22:03:39.861+00:00: Soft rlimits for open file descriptors too low
+   2026-12-21T22:03:39.861+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-12-21T22:03:39.861+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-12-21T22:03:39.861+00:00: We suggest setting the contents of sysfsFile to 0.
+------
+
+test> show dbs
+admin         100.00 KiB
+config         72.00 KiB
+local          80.00 KiB
+the_database   64.00 KiB
+test> use the_database
+switched to db the_database
+the_database> show collections
+todos
+the_database> db.todo.find({})
+
+the_database> db.todos.find({})
+[
+  {
+    _id: ObjectId('6b292d16e852a5ac20e46685'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b292d16e852a5ac20e46686'),
+    text: 'Learn about containers',
+    done: false
+  },
+  {
+    _id: ObjectId('6b29313231005cf75a748b00'),
+    text: 'my new todo',
+    done: false,
+    __v: 0
+  },
+  {
+    _id: ObjectId('6b293815b1327a1582e706bb'),
+    text: 'created on 21/12/2026 at 14:29',
+    done: false,
+    __v: 0
+  },
+  {
+    _id: ObjectId('6b2938536e8c9ec792c29204'),
+    text: 'created on 21/12/2026 at 14:31',
+    done: false,
+    __v: 0
+  },
+  {
+    _id: ObjectId('6b293a2da0f0cd6107f0d3a4'),
+    text: 'created on 21/12/2026 at 14:39',
+    done: false,
+    __v: 0
+  },
+  {
+    _id: ObjectId('6b2944eed6b075e986d1be89'),
+    text: 'created on 21/12/2026 at 15:25',
+    done: false,
+    __v: 0
+  }
+]
+the_database> db.todos.insertOne({ text: "Increase the number of tools in my tool belt", done: false })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b29a5a53fae0fb15b24448e')
+}
+the_database> db.todos.find({})
+[
+  {
+    _id: ObjectId('6b292d16e852a5ac20e46685'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b292d16e852a5ac20e46686'),
+    text: 'Learn about containers',
+    done: false
+  },
+  {
+    _id: ObjectId('6b29313231005cf75a748b00'),
+    text: 'my new todo',
+    done: false,
+    __v: 0
+  },
+  {
+    _id: ObjectId('6b293815b1327a1582e706bb'),
+    text: 'created on 21/12/2026 at 14:29',
+    done: false,
+    __v: 0
+  },
+  {
+    _id: ObjectId('6b2938536e8c9ec792c29204'),
+    text: 'created on 21/12/2026 at 14:31',
+    done: false,
+    __v: 0
+  },
+  {
+    _id: ObjectId('6b293a2da0f0cd6107f0d3a4'),
+    text: 'created on 21/12/2026 at 14:39',
+    done: false,
+    __v: 0
+  },
+  {
+    _id: ObjectId('6b2944eed6b075e986d1be89'),
+    text: 'created on 21/12/2026 at 15:25',
+    done: false,
+    __v: 0
+  },
+  {
+    _id: ObjectId('6b29a5a53fae0fb15b24448e'),
+    text: 'Increase the number of tools in my tool belt',
+    done: false
+  }
+]
+the_database> exit
+root@a6189b9b448f:/# exit
+exit
+@SATELLITE:~/Desktop/full_stack_open/fs-containers/todo-app/todo-backend$ 
