@@ -55,7 +55,17 @@ typings/
 .yarn-integrity
 
 # dotenv environment variables file
-.env
+.env*
 
 # next.js build output
 .next
+
+
+node_modules/
+mongo_data/
+redis_data/
+
+# Playwright artifacts
+todo-app/test-results/
+todo-app/playwright-report/
+todo-app/playwright/.cache/

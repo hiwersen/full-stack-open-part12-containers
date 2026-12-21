@@ -1,0 +1,24 @@
+GET http://localhost:3000/todos
+
+###
+GET http://localhost:3000/todos/6b293a45a0f0cd6107f0d3a5
+
+
+###
+POST http://localhost:3000/todos
+Content-Type: application/json
+
+{
+    "text":  "created on 21/12/2026 at 15:25"
+}
+
+###
+PUT http://localhost:3000/todos/6b293a45a0f0cd6107f0d3a5
+Content-Type: application/json
+
+{
+    "done": true
+}
+
+###
+DELETE http://localhost:3000/todos/6b293a45a0f0cd6107f0d3a5
