@@ -1,10 +1,118 @@
-SATELLITE:~/Desktop/fs-containers$ docker start -i dab9c488afe4
-root@dab9c488afe4:/# which nano
+@SATELLITE:~/Desktop/full_stack_open/fs-containers/answers$ docker ps -a
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS                            PORTS     NAMES
+8ee2911bac14   ubuntu           "bash"                   22 minutes ago   Exited (137) About a minute ago             ecstatic_perlman
+a6189b9b448f   mongo            "docker-entrypoint.s…"   13 hours ago     Exited (137) 12 minutes ago                 todo-backend-mongo-1
+9c93051df527   nginx            "/docker-entrypoint.…"   17 hours ago     Exited (137) 16 hours ago                   blissful_gauss
+df31e6fff3ea   fs-hello-world   "docker-entrypoint.s…"   36 hours ago     Exited (0) 26 hours ago                     peaceful_chatterjee
+be076a6c262f   fs-hello-world   "docker-entrypoint.s…"   36 hours ago     Exited (0) 36 hours ago                     great_benz
+19f69de6376f   ubuntu           "bash"                   45 hours ago     Exited (0) 40 hours ago                     condescending_wilbur
+977540a796eb   hello-world      "/hello"                 45 hours ago     Exited (0) 45 hours ago                     zen_herschel
+4befb0a55d3d   cf1b20a0c89a     "/hello"                 2 days ago       Exited (0) 2 days ago                       intelligent_poincare
+cfc7b13959b6   express-server   "docker-entrypoint.s…"   5 weeks ago      Exited (137) 26 hours ago                   strange_ganguly
+bcdc397db3be   express-server   "docker-entrypoint.s…"   5 weeks ago      Exited (137) 26 hours ago                   trusting_brahmagupta
+e52bb0f67f96   fb5af3728ea6     "docker-entrypoint.s…"   5 weeks ago      Exited (137) 5 weeks ago                    dazzling_buck
+5d950c9d3732   190230f78f05     "docker-entrypoint.s…"   5 weeks ago      Exited (137) 5 weeks ago                    upbeat_ellis
+668c5c259397   190230f78f05     "docker-entrypoint.s…"   5 weeks ago      Exited (137) 5 weeks ago                    dazzling_yonath
+4a22c3349f43   fs-hello-world   "docker-entrypoint.s…"   5 weeks ago      Exited (0) 40 hours ago                     bold_gauss
+15fbfdeaf1b7   fs-hello-world   "docker-entrypoint.s…"   5 weeks ago      Exited (0) 5 weeks ago                      optimistic_brahmagupta
+c3016be87f5d   fs-hello-world   "docker-entrypoint.s…"   5 weeks ago      Exited (0) 5 weeks ago                      fervent_babbage
+c5d20d76a80d   fs-hello-world   "docker-entrypoint.s…"   5 weeks ago      Exited (0) 5 weeks ago                      eloquent_panini
+807a17d7e085   node:24          "docker-entrypoint.s…"   5 weeks ago      Exited (0) 36 hours ago                     hello-node
+@SATELLITE:~/Desktop/full_stack_open/fs-containers/answers$ docker start 8ee2911bac14
+8ee2911bac14
+@SATELLITE:~/Desktop/full_stack_open/fs-containers/answers$ docker kill 8ee2911bac14
+8ee2911bac14
+@SATELLITE:~/Desktop/full_stack_open/fs-containers/answers$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+@SATELLITE:~/Desktop/full_stack_open/fs-containers/answers$ docker start -i 8ee2911bac14
+root@8ee2911bac14:/# ls -la
+total 64
+drwxr-xr-x   1 root root 4096 Dec 22 10:37 .
+drwxr-xr-x   1 root root 4096 Dec 22 10:37 ..
+-rwxr-xr-x   1 root root    0 Dec 22 10:37 .dockerenv
+drwxr-xr-x   2 root root 4096 Nov  6 10:28 .rock
+lrwxrwxrwx   1 root root    7 Apr 20  2026 bin -> usr/bin
+drwxr-xr-x   2 root root 4096 Apr 20  2026 boot
+drwxr-xr-x   5 root root  360 Dec 22 11:01 dev
+drwxr-xr-x   1 root root 4096 Dec 22 10:37 etc
+drwxr-xr-x   3 root root 4096 Nov  6 10:28 home
+lrwxrwxrwx   1 root root    7 Apr 20  2026 lib -> usr/lib
+lrwxrwxrwx   1 root root    9 Apr 20  2026 lib64 -> usr/lib64
+drwxr-xr-x   2 root root 4096 Nov  6 10:27 media
+drwxr-xr-x   2 root root 4096 Nov  6 10:27 mnt
+drwxr-xr-x   2 root root 4096 Nov  6 10:27 opt
+dr-xr-xr-x 289 root root    0 Dec 22 11:01 proc
+drwx------   1 root root 4096 Dec 22 10:39 root
+drwxr-xr-x   4 root root 4096 Nov  6 10:28 run
+lrwxrwxrwx   1 root root    8 Apr 20  2026 sbin -> usr/sbin
+drwxr-xr-x   2 root root 4096 Nov  6 10:27 srv
+dr-xr-xr-x  13 root root    0 Dec 22 10:47 sys
+drwxrwxrwt   2 root root 4096 Nov  6 10:28 tmp
+drwxr-xr-x   1 root root 4096 Nov  6 10:27 usr
+drwxr-xr-x  11 root root 4096 Nov  6 10:28 var
+root@8ee2911bac14:/# which nano
+root@8ee2911bac14:/# apt-get update
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:6 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1061 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]            
+Get:10 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]       
+Get:11 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+Get:12 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1345 kB]       
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1023 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [977 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+Fetched 29.2 MB in 4s (7319 kB/s)                           
+Reading package lists... Done
+root@8ee2911bac14:/# apt-get -y install nano
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Solving dependencies... Done
+Suggested packages:
+  hunspell
+The following NEW packages will be installed:
+  nano
+0 upgraded, 1 newly installed, 0 to remove and 26 not upgraded.
+Need to get 289 kB of archives.
+After this operation, 893 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 nano amd64 8.7.1-1ubuntu0.1 [289 kB]
+Fetched 289 kB in 0s (3836 kB/s)
+debconf: unable to initialize frontend: Dialog
+debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 79, <STDIN> line 1.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 1.)
+debconf: falling back to frontend: Teletype
+Selecting previously unselected package nano.
+(Reading database ... 7789 files and directories currently installed.)
+Preparing to unpack .../nano_8.7.1-1ubuntu0.1_amd64.deb ...
+Unpacking nano (8.7.1-1ubuntu0.1) ...
+Setting up nano (8.7.1-1ubuntu0.1) ...
+update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/editor.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group editor) does not exist
+update-alternatives: using /bin/nano to provide /usr/bin/pico (pico) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/pico.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group pico) does not exist
+root@8ee2911bac14:/# which nano
 /usr/bin/nano
-root@dab9c488afe4:/# nano --version
+root@8ee2911bac14:/# nano -v
+root@8ee2911bac14:/# nano --version
  GNU nano, version 8.7.1
  (C) 2026 the Free Software Foundation and various contributors
  Compiled options: --disable-libmagic --enable-utf8
-root@dab9c488afe4:/# nano usr/src/app/index.js
-root@dab9c488afe4:/# 
-
+root@8ee2911bac14:/# nano usr/src/app/index.js
+root@8ee2911bac14:/# cat usr/src/app/index.js
+console.log('Hello World')
+root@8ee2911bac14:/# which node
+root@8ee2911bac14:/# node -v      
+bash: node: command not found
+root@8ee2911bac14:/# exit
+exit
+@SATELLITE:~/Desktop/full_stack_open/fs-containers/answers$
