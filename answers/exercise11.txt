@@ -1,0 +1,15 @@
+@SATELLITE:~/Desktop/full_stack_open/fs-containers/todo-app/todo-backend$ docker exec -it todo-backend-redis-1 redis-cli
+127.0.0.1:6379> KEYS *
+1) "todos"
+127.0.0.1:6379> GET todos
+"3"
+127.0.0.1:6379> SET todos "9001"
+OK
+127.0.0.1:6379> GET todos
+"9002"
+127.0.0.1:6379> DEL todos
+(integer) 1
+127.0.0.1:6379> GET todos
+"1"
+127.0.0.1:6379> exit
+@SATELLITE:~/Desktop/full_stack_open/fs-containers/todo-app/todo-backend$ 
