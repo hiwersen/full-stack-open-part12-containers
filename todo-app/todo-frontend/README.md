@@ -1,6 +1,6 @@
 # React application
 
-This application is created with [Vite](https://vitest.dev/).
+This application is created with [Vite](https://vite.dev/).
 
 Install dependencies with `npm install`
 

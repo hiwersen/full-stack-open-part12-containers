@@ -1,0 +1,12 @@
+.dockerignore
+**/node_modules
+dist/
+Dockerfile
+README.md
+
+# Just in case
+.env*
+.git
+.gitignore
+mongo_data/
+redis_data/
