@@ -1,8 +1,20 @@
 services:
+  server:
+    depends_on: [mongo, redis]
+    image: todo-back-dev
+    build:
+      context: .
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ./:/usr/src/app
+    ports:
+      - 127.0.0.1:3000:3000
+    environment:
+      MONGO_URL: mongodb://the_username:the_password@mongo:27017/the_database
+      REDIS_URL: redis://redis:6379
+    container_name: todo-back-dev
   mongo:
     image: mongo
-    ports:
-      - 127.0.0.1:3456:27017
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: example
@@ -12,8 +24,6 @@ services:
       - ./mongo_data:/data/db
   redis:
     image: redis
-    ports:
-      - 127.0.0.1:6379:6379
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - ./redis_data:/data
