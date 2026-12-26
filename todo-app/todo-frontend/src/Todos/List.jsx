@@ -1,10 +1,14 @@
+import { Fragment } from "react";
 import Todo from "./Todo";
 
 const TodoList = ({ todos, deleteTodo, completeTodo }) => (
   <>
-    {todos
-      .map((todo) => <Todo {...{ todo, deleteTodo, completeTodo }} />)
-      .reduce((acc, cur) => [...acc, <hr />, cur], [])}
+    {todos.map((todo) => (
+      <Fragment key={todo.id}>
+        <hr />
+        <Todo {...{ todo, deleteTodo, completeTodo }} />
+      </Fragment>
+    ))}
   </>
 );
 

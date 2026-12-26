@@ -1,0 +1,19 @@
+services:
+  app:
+    image: todo-front-dev
+    container_name: todo-front-dev
+    build:
+      context: ./todo-frontend/
+      dockerfile: ./dev.Dockerfile
+    volumes:
+      - ./todo-frontend/:/usr/src/app
+
+  nginx:
+    image: nginx:1.29
+    container_name: reverse-proxy
+    depends_on:
+      - app
+    volumes:
+      - ./nginx.dev.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - 127.0.0.1:8080:80
