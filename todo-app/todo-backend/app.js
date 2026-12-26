@@ -18,7 +18,7 @@ app.use("/todos", todosRouter);
 app.use("/statistics", statisticsRouter);
 
 app.get("/health", (_req, res) => {
-  res.send("OK");
+  res.send("OK!");
 });
 
 module.exports = app;
