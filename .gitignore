@@ -5,6 +5,6 @@ mongo_data/
 redis_data/
 
 # Playwright artifacts
-todo-app/test-results/
-todo-app/playwright-report/
-todo-app/playwright/.cache/
+todo-tests/test-results/
+todo-tests/playwright-report/
+todo-tests/playwright/.cache/

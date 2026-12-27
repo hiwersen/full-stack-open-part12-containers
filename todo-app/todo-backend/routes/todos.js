@@ -16,7 +16,7 @@ router.post("/", async (req, res) => {
     done: false,
   });
   redis.incr("todos");
-  res.status(201).send(todo);
+  res.send(todo);
 });
 
 const singleRouter = express.Router();
