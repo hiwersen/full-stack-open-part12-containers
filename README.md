@@ -1,5 +1,3 @@
-# Full Stack Open Part 12 - Containers
+# Full Stack Open – Part 12: Containers
 
-While this repository contains the solution code for the majority of the exercises is this course, the solution for exercises 12.22 and 12.23 lives in a separate repository:
-
-[full-stack-open-part12-containers-phonebook](https://github.com/hiwersen/full-stack-open-part12-containers-phonebook.git)
+This repository contains my solutions to most of the Part 12 exercises. The solutions to exercises 12.22 and 12.23 are in a separate repository: [full-stack-open-part12-containers-phonebook](https://github.com/hiwersen/full-stack-open-part12-containers-phonebook.git).
